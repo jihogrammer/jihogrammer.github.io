@@ -12,7 +12,7 @@ tags: [Elasticsearch, 페이지네이션, 검색API설계]
 
 기본 동작은 단순합니다. `from`은 건너뛸 건수, `size`는 가져올 건수이고, `size`의 기본값은 10입니다.
 
-~~~json
+~~~text
 GET /_search
 {
   "from": 5,
@@ -29,7 +29,7 @@ GET /_search
 
 `search_after`는 다음 페이지를 "몇 건 건너뛰어"가 아니라 "이 값 다음부터"로 요청합니다. 마지막으로 받은 문서의 정렬 값 배열을 그대로 넘깁니다.
 
-~~~json
+~~~text
 GET /twitter/_search
 {
   "query": { "match": { "title": "elasticsearch" } },
@@ -42,7 +42,7 @@ GET /twitter/_search
 
 응답의 각 히트에는 `sort` 배열이 붙습니다. 마지막 히트의 값을 다음 요청의 `search_after`에 넣으면 됩니다.
 
-~~~json
+~~~text
 GET /twitter/_search
 {
   "query": { "match": { "title": "elasticsearch" } },
@@ -68,13 +68,13 @@ GET /twitter/_search
 
 PIT(Point In Time)는 그 시점의 인덱스 상태를 고정합니다.
 
-~~~json
+~~~text
 POST /my-index-000001/_pit?keep_alive=1m
 ~~~
 
 응답으로 PIT ID가 옵니다. 검색할 때는 인덱스를 경로에 쓰지 않고, PIT ID를 본문에 넣습니다.
 
-~~~json
+~~~text
 GET /_search
 {
   "size": 100,

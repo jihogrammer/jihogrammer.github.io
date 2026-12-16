@@ -24,7 +24,7 @@ score(d) = Σ 1 / (k + rank(result(q), d))
 
 Elasticsearch는 `retriever` 아래 `rrf`로 이걸 제공합니다. 공식 문서의 예시를 그대로 옮기면 이렇습니다.
 
-~~~json
+~~~text
 GET example-index/_search
 {
   "retriever": {
@@ -98,7 +98,7 @@ def chunk(text, size=600, overlap=100):
 
 1단계는 넓게(수십~수백 건), 2단계는 좁게(정답 후보 5~10건) 가져오는 구조가 비용과 품질의 균형점입니다. Elasticsearch에는 `rescore`가 있어서 1단계에서 가져온 상위 문서만 비싼 알고리즘으로 다시 정렬할 수 있습니다. 문서 기준으로 `window_size` 기본값은 10이고, 일반적으로 상위 100~500건에 적용합니다.
 
-~~~json
+~~~text
 POST /chunks/_search
 {
   "query": {

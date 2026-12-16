@@ -37,7 +37,7 @@ nori는 mecab-ko-dic 사전을 쓰는 한국어 형태소 분석기입니다. `n
 
 먼저 무엇이 색인되는지 눈으로 확인하는 게 좋습니다.
 
-~~~json
+~~~text
 GET /products/_analyze
 {
   "tokenizer": "nori_tokenizer",
@@ -52,7 +52,7 @@ GET /products/_analyze
 
 실무에서 가장 자주 나오는 실수는 두 분석기를 하나로 쓰는 것입니다. 색인은 한 번만 하고, 검색은 설정을 바꿔 가며 계속 튜닝합니다. 그러니 색인은 안정적으로, 검색은 유연하게 두는 게 맞습니다.
 
-~~~json
+~~~text
 PUT /products
 {
   "settings": {
@@ -123,11 +123,19 @@ PUT /products
 신조어나 제품명은 mecab-ko-dic에 없습니다. 이때 `user_dictionary`(파일)나 `user_dictionary_rules`(인라인)로 명사를 추가합니다. 형식은 첫 토큰이 추가할 명사, 뒤에 분해 결과를 선택적으로 적습니다.
 
 ~~~json
-"tokenizer": {
-  "nori_user": {
-    "type": "nori_tokenizer",
-    "decompound_mode": "mixed",
-    "user_dictionary_rules": ["셀프체크아웃", "셀프체크아웃 셀프 체크아웃"]
+{
+  "settings": {
+    "index": {
+      "analysis": {
+        "tokenizer": {
+          "nori_user": {
+            "type": "nori_tokenizer",
+            "decompound_mode": "mixed",
+            "user_dictionary_rules": ["셀프체크아웃", "셀프체크아웃 셀프 체크아웃"]
+          }
+        }
+      }
+    }
   }
 }
 ~~~
@@ -138,7 +146,7 @@ PUT /products
 
 분석기가 맞으면 그다음이 점수입니다. Elasticsearch 기본 유사도는 BM25이고, 필드 가중은 `boost`로 줍니다.
 
-~~~json
+~~~text
 GET /products/_search
 {
   "query": {
