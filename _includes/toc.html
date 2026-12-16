@@ -13,7 +13,8 @@
       {%- assign parts = line | split: 'id="' -%}
       {%- if parts.size > 1 -%}
         {%- assign anchor = parts[1] | split: '"' | first -%}
-        {%- assign label = line | split: '>' | last | strip_html | strip -%}
+        {%- assign text_parts = line | split: '>' -%}
+        {%- assign label = text_parts[1] | strip_html | remove: '</h2' | remove: '</h3' | strip -%}
         {%- if head2 == '<h2' -%}
           <li class="toc-item toc-l2"><a href="#{{ anchor }}">{{ label | escape }}</a></li>
         {%- else -%}
