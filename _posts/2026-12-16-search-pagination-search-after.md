@@ -12,14 +12,14 @@ tags: [Elasticsearch, 페이지네이션, 검색API설계]
 
 기본 동작은 단순합니다. `from`은 건너뛸 건수, `size`는 가져올 건수이고, `size`의 기본값은 10입니다.
 
-```json
+~~~json
 GET /_search
 {
   "from": 5,
   "size": 20,
   "query": { "match": { "title": "elasticsearch" } }
 }
-```
+~~~
 
 문제는 이 요청이 **샤드마다** 처리된다는 점입니다. 각 샤드는 요청한 페이지의 문서뿐 아니라 그 앞 페이지들의 문서까지 메모리에 올린 뒤에 잘라 냅니다. 2만 번째 문서를 보려면 20,000건을 각 샤드에서 정렬해 봐야 한다는 뜻입니다. 공식 문서에도 깊은 페이지와 큰 결과 집합은 메모리·CPU를 크게 늘려 성능 저하나 노드 장애로 이어질 수 있다고 적혀 있습니다.
 
@@ -29,7 +29,7 @@ GET /_search
 
 `search_after`는 다음 페이지를 "몇 건 건너뛰어"가 아니라 "이 값 다음부터"로 요청합니다. 마지막으로 받은 문서의 정렬 값 배열을 그대로 넘깁니다.
 
-```json
+~~~json
 GET /twitter/_search
 {
   "query": { "match": { "title": "elasticsearch" } },
@@ -38,11 +38,11 @@ GET /twitter/_search
     { "tie_breaker_id": "asc" }
   ]
 }
-```
+~~~
 
 응답의 각 히트에는 `sort` 배열이 붙습니다. 마지막 히트의 값을 다음 요청의 `search_after`에 넣으면 됩니다.
 
-```json
+~~~json
 GET /twitter/_search
 {
   "query": { "match": { "title": "elasticsearch" } },
@@ -52,7 +52,7 @@ GET /twitter/_search
     { "tie_breaker_id": "asc" }
   ]
 }
-```
+~~~
 
 여기서 지켜야 할 규칙이 있습니다.
 
@@ -68,13 +68,13 @@ GET /twitter/_search
 
 PIT(Point In Time)는 그 시점의 인덱스 상태를 고정합니다.
 
-```json
+~~~json
 POST /my-index-000001/_pit?keep_alive=1m
-```
+~~~
 
 응답으로 PIT ID가 옵니다. 검색할 때는 인덱스를 경로에 쓰지 않고, PIT ID를 본문에 넣습니다.
 
-```json
+~~~json
 GET /_search
 {
   "size": 100,
@@ -87,7 +87,7 @@ GET /_search
     { "@timestamp": { "order": "asc" } }
   ]
 }
-```
+~~~
 
 PIT를 쓰면 `_shard_doc`이라는 tie-breaker가 자동으로 붙습니다. 문서에 따르면 `_shard_doc`은 PIT 안에서 문서마다 유일하고 값이 변하지 않으므로, 정렬 키를 따로 만들 필요가 없습니다. 정렬을 `_shard_doc` 기준으로 하고 전체 건수를 세지 않으면 가장 빠른 경로가 됩니다.
 
@@ -100,7 +100,7 @@ PIT를 쓰면 `_shard_doc`이라는 tie-breaker가 자동으로 붙습니다. �
 
 문서의 규칙을 그대로 코드로 옮기면 이렇게 됩니다. `httpx` 기준이고, 정렬에 유일한 키(`_id`)를 넣었습니다.
 
-```python
+~~~python
 import httpx
 
 BASE = "http://localhost:9200"
@@ -138,7 +138,7 @@ def search_all(query: dict, size: int = 100, max_pages: int = 50):
                 search_after = hits[-1]["sort"]
         finally:
             client.delete("/_pit", json={"id": pit_id})
-```
+~~~
 
 포인트는 세 가지입니다. PIT ID를 매 응답에서 갱신할 것, `search_after`에 마지막 히트의 `sort` 배열을 그대로 넣을 것, `finally`에서 PIT를 닫을 것.
 

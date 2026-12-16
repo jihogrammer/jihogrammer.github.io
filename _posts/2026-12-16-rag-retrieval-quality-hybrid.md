@@ -18,13 +18,13 @@ BM25는 질의 단어가 문서에 있는지를 봅니다. 고유명사, 제품 
 
 점수 스케일이 다른 두 검색 결과를 더하려면 정규화가 필요합니다. RRF(Reciprocal Rank Fusion)는 점수 대신 **순위**만 씁니다. 문서 d의 점수는 각 결과 집합에서의 순위의 역수를 더한 값입니다.
 
-```text
+~~~text
 score(d) = Σ 1 / (k + rank(result(q), d))
-```
+~~~
 
 Elasticsearch는 `retriever` 아래 `rrf`로 이걸 제공합니다. 공식 문서의 예시를 그대로 옮기면 이렇습니다.
 
-```json
+~~~json
 GET example-index/_search
 {
   "retriever": {
@@ -49,7 +49,7 @@ GET example-index/_search
     }
   }
 }
-```
+~~~
 
 문서에 적힌 기본값과 제약은 다음과 같습니다.
 
@@ -74,7 +74,7 @@ GET example-index/_search
 
 짧은 파이썬 함수 하나로 문장 경계를 지키는 분할은 이렇게 됩니다.
 
-```python
+~~~python
 def chunk(text, size=600, overlap=100):
     """문장 경계에서 자르는 단순 분할. size와 overlap은 글자 수 기준."""
     if not text:
@@ -90,7 +90,7 @@ def chunk(text, size=600, overlap=100):
             break
         start = max(end - overlap, start + 1)
     return chunks
-```
+~~~
 
 크기는 600자 근처에서 시작해 평가로 옮기는 편이 낫습니다. 청크가 크면 한 청크에 여러 주제가 섞여 검색 정확도가 떨어지고, 작으면 문맥이 끊깁니다. 판단 기준은 감이 아니라 다음 항목의 수치입니다.
 
@@ -98,7 +98,7 @@ def chunk(text, size=600, overlap=100):
 
 1단계는 넓게(수십~수백 건), 2단계는 좁게(정답 후보 5~10건) 가져오는 구조가 비용과 품질의 균형점입니다. Elasticsearch에는 `rescore`가 있어서 1단계에서 가져온 상위 문서만 비싼 알고리즘으로 다시 정렬할 수 있습니다. 문서 기준으로 `window_size` 기본값은 10이고, 일반적으로 상위 100~500건에 적용합니다.
 
-```json
+~~~json
 POST /chunks/_search
 {
   "query": {
@@ -115,7 +115,7 @@ POST /chunks/_search
     }
   }
 }
-```
+~~~
 
 `rescore`는 원 질의 점수와 재점수 점수를 선형 결합하고, `query_weight`와 `rescore_query_weight`로 비중을 조절합니다. 여기서 주의할 점이 하나 있습니다. **명시적인 `sort`가 있으면 `rescore`는 오류를 냅니다.** 최신순 정렬을 하면서 리랭킹도 하려면, 정렬을 점수 기준으로 두고 시간 필터를 질의에 넣는 식으로 바꿔야 합니다.
 
@@ -123,7 +123,7 @@ POST /chunks/_search
 
 RAG 평가에서 가장 흔한 실수는 답변 품질만 보는 것입니다. 그러면 검색이 틀린 건지 생성이 틀린 건지 알 수 없습니다. 검색은 질의 30~50개와 정답 청크 목록으로 따로 잽니다.
 
-```python
+~~~python
 def recall_at_k(retrieved, relevant, k=10):
     """상위 k개 안에 정답 청크가 얼마나 들어왔는지."""
     if not relevant:
@@ -136,7 +136,7 @@ def mrr(retrieved, relevant):
         if doc_id in relevant:
             return 1.0 / i
     return 0.0
-```
+~~~
 
 재현율은 "정답이 후보에 들어왔나", MRR은 "정답이 얼마나 위에 있나"를 봅니다. 답변 품질이 떨어질 때 이 두 수치가 함께 떨어지면 검색 문제, 재현율은 그대로인데 MRR만 떨어지면 리랭킹이나 프롬프트 문제로 좁혀집니다. 이 구분이 없으면 파라미터를 바꿀 때마다 무엇이 좋아졌는지 알 수 없습니다.
 

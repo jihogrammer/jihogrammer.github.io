@@ -16,7 +16,7 @@ GitHub Pages에서 사용자 사이트를 만들려면 저장소 이름을 `<사
 
 빌드는 두 가지 방식이 있습니다. Actions 워크플로를 직접 쓰는 방식과, **브랜치에 올리면 Pages가 알아서 Jekyll로 빌드하는 방식**입니다. 후자는 워크플로 파일을 관리하지 않아도 되고, 저장소 권한이 좁은 환경에서도 설정이 단순합니다. Jekyll 플러그인은 GitHub Pages가 허용한 것만 쓸 수 있는데, `jekyll-seo-tag`, `jekyll-sitemap`, `jekyll-feed`는 여기 포함됩니다.
 
-```yaml
+~~~yaml
 # _config.yml 핵심만
 url: "https://<사용자명>.github.io"
 baseurl: ""
@@ -25,7 +25,7 @@ plugins:
   - jekyll-sitemap
   - jekyll-feed
 permalink: /posts/:title/
-```
+~~~
 
 글은 `_posts/2026-12-16-제목-슬러그.md` 형식으로 넣습니다. 파일명 앞의 날짜와 제목이 URL의 재료이고, front matter의 `title`, `description`, `date`, `tags`가 메타 태그와 목록에 쓰입니다.
 
@@ -40,9 +40,9 @@ permalink: /posts/:title/
 
 `jekyll-seo-tag`는 `<title>`, meta description, canonical, Open Graph, Twitter 카드, JSON-LD를 한 번에 만듭니다. 레이아웃 `<head>`에 한 줄 넣으면 됩니다.
 
-```liquid
+~~~liquid
 {% seo %}
-```
+~~~
 
 확인은 눈으로 합니다. 배포 뒤 브라우저에서 `/sitemap.xml`을 열어 글 URL이 다 들어 있는지, 글 페이지 소스에서 `canonical`과 `'"@type":"BlogPosting"'`이 보이는지 보면 됩니다.
 
@@ -54,12 +54,12 @@ permalink: /posts/:title/
 
 저장소 Settings → Pages → Custom domain에 도메인을 넣고 Save를 누르면, 브랜치 배포 방식에서는 루트에 `CNAME` 파일이 커밋으로 생깁니다. 그다음 DNS에서 apex 도메인(예: `example.com`)은 A 레코드로 GitHub Pages IP를 가리킵니다.
 
-```text
+~~~text
 185.199.108.153
 185.199.109.153
 185.199.110.153
 185.199.111.153
-```
+~~~
 
 IPv6를 쓴다면 AAAA 레코드도 추가합니다. `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`입니다. `www` 서브도메인은 `CNAME`으로 `<사용자명>.github.io`를 가리키면 되고, apex와 `www`를 둘 다 설정하면 GitHub Pages가 자동으로 리다이렉트를 만듭니다.
 
@@ -77,19 +77,19 @@ DNS 전파는 최대 24시간이 걸릴 수 있습니다. 인증서 발급 뒤 *
 
 광고 코드는 승인 뒤에 넣는 게 안전합니다. 승인 전에 빈 광고 영역을 만들어 두면 정책 위반이 될 수 있으므로, `_config.yml`에 광고 클라이언트 ID를 비워 두고 값이 있을 때만 스크립트와 슬롯이 출력되게 만들어 두는 방식이 좋습니다.
 
-```liquid
+~~~liquid
 {%- if site.adsense_client != "" %}
   <ins class="adsbygoogle"
        data-ad-client="{{ site.adsense_client }}"
        data-ad-slot="{{ site.adsense_slot_top }}"></ins>
 {%- endif %}
-```
+~~~
 
 승인되면 게시자 ID로 `ads.txt`를 채웁니다. 애드센스가 알려 주는 형식은 아래 한 줄이고, 파일은 사이트 **루트**에 있어야 합니다(`example.com/ads.txt`). ads.txt는 필수는 아니지만 권장되며, 파일을 고친 뒤 애드센스에 반영되기까지는 며칠이 걸릴 수 있습니다.
 
-```text
+~~~text
 google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
-```
+~~~
 
 ## 운영에서 걸리는 제약 {#limits}
 
