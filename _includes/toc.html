@@ -1,22 +1,22 @@
 {%- comment -%}
   글 본문 앞에 붙는 목차.
-  각 제목에 {#id} 를 달아 두면 그 id 로 링크를 만든다. id 가 없는 제목은 건너뛴다.
+  page.content 는 마크다운이 아니라 렌더링된 HTML 이므로, h2/h3 태그에서 id 와 텍스트를 뽑는다.
+  id 는 kramdown 이 제목 뒤의 {#id} 로 만든 값이다.
 {%- endcomment -%}
 {%- assign toc_lines = page.content | newline_to_br | split: '<br />' -%}
 {%- capture toc_items -%}
   {%- for raw in toc_lines -%}
     {%- assign line = raw | strip -%}
     {%- assign head2 = line | slice: 0, 3 -%}
-    {%- assign head3 = line | slice: 0, 4 -%}
-    {%- if head2 == '## ' or head3 == '### ' -%}
-      {%- assign parts = line | split: '{#' -%}
+    {%- assign head3 = line | slice: 0, 3 -%}
+    {%- if head2 == '<h2' or head3 == '<h3' -%}
+      {%- assign parts = line | split: 'id="' -%}
       {%- if parts.size > 1 -%}
-        {%- assign anchor = parts[1] | remove: '}' | strip -%}
-        {%- if head2 == '## ' -%}
-          {%- assign label = line | remove_first: '## ' | split: '{#' | first | strip -%}
+        {%- assign anchor = parts[1] | split: '"' | first -%}
+        {%- assign label = line | split: '>' | last | strip_html | strip -%}
+        {%- if head2 == '<h2' -%}
           <li class="toc-item toc-l2"><a href="#{{ anchor }}">{{ label | escape }}</a></li>
         {%- else -%}
-          {%- assign label = line | remove_first: '### ' | split: '{#' | first | strip -%}
           <li class="toc-item toc-l3"><a href="#{{ anchor }}">{{ label | escape }}</a></li>
         {%- endif -%}
       {%- endif -%}

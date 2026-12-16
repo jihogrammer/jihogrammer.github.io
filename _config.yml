@@ -11,10 +11,12 @@ timezone: Asia/Seoul
 author:
   name: 김지호
   url: https://github.com/jihogrammer
+  twitter: jihogrammer
 
-# X(트위터) 카드. 계정을 연결하면 @없이 핸들만 적으면 된다.
+# X(트위터) 카드. @ 없이 핸들만 적는다.
 twitter:
   card: summary_large_image
+  username: jihogrammer
 
 # ── 빌드 ────────────────────────────────────────────────────────
 # GitHub Pages 네이티브 빌드에서 그대로 동작하는 플러그인만 쓴다.
