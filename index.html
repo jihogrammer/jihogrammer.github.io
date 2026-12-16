@@ -1,0 +1,49 @@
+---
+layout: default
+permalink: /
+description: Elasticsearch, RAG, 백엔드를 실무에서 부딪힌 문제 중심으로 정리하는 개발 블로그입니다.
+---
+<section class="intro">
+  <h1 class="intro-title">{{ site.title }}</h1>
+  <p class="intro-text">
+    Elasticsearch로 검색을 만드는 백엔드 개발자입니다.
+    한국어 검색 품질, 하이브리드 검색과 RAG, 검색 API 설계처럼
+    문서를 읽고 나서도 한 번은 직접 부딪혀야 알 수 있는 것들을 정리합니다.
+  </p>
+  <p class="intro-links">
+    <a href="{{ '/about/' | relative_url }}">소개</a>
+    <span class="dot" aria-hidden="true">·</span>
+    <a href="{{ '/archive/' | relative_url }}">전체 글</a>
+    <span class="dot" aria-hidden="true">·</span>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS 구독</a>
+  </p>
+</section>
+
+<section class="latest">
+  <h2 class="section-title">최근 글</h2>
+  <ul class="post-list">
+    {%- for post in site.posts limit: 15 %}
+    {%- assign char_count = post.content | strip_html | strip_newlines | size -%}
+    {%- assign read_min = char_count | divided_by: 500 | plus: 1 -%}
+    <li class="post-list-item">
+      <a class="post-list-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <p class="post-list-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>{{ read_min }}분</span>
+        {%- if post.tags.size > 0 %}
+        <span class="dot" aria-hidden="true">·</span>
+        <span class="tag-list">
+          {%- for tag in post.tags %}<span class="tag tag-static">{{ tag }}</span>{% endfor %}
+        </span>
+        {%- endif %}
+      </p>
+      {%- if post.description %}
+      <p class="post-list-desc">{{ post.description }}</p>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+
+  <p class="more"><a href="{{ '/archive/' | relative_url }}">전체 글 보기 →</a></p>
+</section>

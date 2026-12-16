@@ -1,0 +1,30 @@
+---
+layout: default
+title: 태그
+permalink: /tags/
+description: 지호의 검색 노트 글을 주제 태그별로 모았습니다.
+---
+<h1 class="page-title">태그</h1>
+
+{%- assign sorted_tags = site.tags | sort %}
+<p class="tag-cloud">
+  {%- for tag in sorted_tags %}
+  <a class="tag" href="#{{ tag[0] | slugify: 'raw' }}">{{ tag[0] }} <span class="tag-count">{{ tag[1].size }}</span></a>
+  {%- endfor %}
+</p>
+
+{%- for tag in sorted_tags %}
+{%- assign name = tag[0] %}
+{%- assign tag_posts = tag[1] %}
+<section class="tag-section" id="{{ name | slugify: 'raw' }}">
+  <h2>{{ name }} <span class="muted small">{{ tag_posts.size }}편</span></h2>
+  <ul class="post-list compact">
+    {%- for post in tag_posts %}
+    <li>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

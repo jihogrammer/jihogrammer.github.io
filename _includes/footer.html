@@ -1,0 +1,16 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p>
+      &copy; {{ site.time | date: "%Y" }} {{ site.author.name }} ·
+      <a href="{{ '/about/' | relative_url }}">소개</a> ·
+      <a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a> ·
+      <a href="{{ '/contact/' | relative_url }}">문의</a> ·
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </p>
+    <p class="muted small">
+      이 블로그는 GitHub Pages에서 Jekyll로 빌드됩니다.
+    </p>
+  </div>
+</footer>
+
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>

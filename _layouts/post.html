@@ -1,0 +1,87 @@
+---
+layout: default
+---
+{%- assign char_count = page.content | strip_html | strip_newlines | size -%}
+{%- assign read_min = char_count | divided_by: 500 | plus: 1 -%}
+
+<article class="post">
+  <header class="post-header">
+    {%- if page.categories.size > 0 %}
+    <p class="post-category">{{ page.categories | join: " · " }}</p>
+    {%- endif %}
+    <h1>{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>읽는 데 약 {{ read_min }}분</span>
+      {%- if page.tags.size > 0 %}
+      <span class="dot" aria-hidden="true">·</span>
+      <span class="tag-list">
+        {%- for tag in page.tags %}
+        <a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify: 'raw' }}">{{ tag }}</a>
+        {%- endfor %}
+      </span>
+      {%- endif %}
+    </p>
+    {%- if page.description %}
+    <p class="post-summary">{{ page.description }}</p>
+    {%- endif %}
+  </header>
+
+  {%- include adsense.html slot=site.adsense_slot_top %}
+
+  {%- include toc.html %}
+
+  <div class="post-body">
+    {{ content }}
+  </div>
+
+  {%- include adsense.html slot=site.adsense_slot_bottom %}
+
+  {%- if page.tags.size > 0 %}
+  <footer class="post-tags">
+    <span class="muted small">태그</span>
+    {%- for tag in page.tags %}
+    <a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify: 'raw' }}">{{ tag }}</a>
+    {%- endfor %}
+  </footer>
+  {%- endif %}
+</article>
+
+<nav class="post-nav" aria-label="글 이동">
+  {%- if page.previous %}
+  <a class="post-nav-item prev" href="{{ page.previous.url | relative_url }}">
+    <span class="post-nav-label">이전 글</span>
+    <span class="post-nav-title">{{ page.previous.title }}</span>
+  </a>
+  {%- else %}<span></span>{%- endif %}
+  {%- if page.next %}
+  <a class="post-nav-item next" href="{{ page.next.url | relative_url }}">
+    <span class="post-nav-label">다음 글</span>
+    <span class="post-nav-title">{{ page.next.title }}</span>
+  </a>
+  {%- endif %}
+</nav>
+
+{%- assign primary_tag = page.tags | first -%}
+{%- assign related = site.posts | where_exp: "item", "item.tags contains primary_tag" -%}
+{%- assign related_shown = 0 -%}
+{%- capture related_html -%}
+  {%- for item in related -%}
+    {%- if item.url != page.url and related_shown < 3 -%}
+      <li>
+        <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+        <span class="muted small">{{ item.date | date: "%Y-%m-%d" }}</span>
+      </li>
+      {%- assign related_shown = related_shown | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if related_shown > 0 %}
+<section class="related" aria-label="관련 글">
+  <h2>관련 글</h2>
+  <ul class="post-list compact">
+    {{ related_html }}
+  </ul>
+</section>
+{%- endif %}

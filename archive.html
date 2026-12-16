@@ -1,0 +1,23 @@
+---
+layout: default
+title: 아카이브
+permalink: /archive/
+description: 지호의 검색 노트에 올라온 글을 연도별로 모았습니다.
+---
+<h1 class="page-title">아카이브</h1>
+<p class="page-lead">지금까지 올린 글 {{ site.posts.size }}편을 연도별로 모았습니다.</p>
+
+{%- assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{%- for group in posts_by_year %}
+<section class="archive-year">
+  <h2 id="y{{ group.name }}">{{ group.name }}년 <span class="muted small">{{ group.items.size }}편</span></h2>
+  <ul class="post-list compact">
+    {%- for post in group.items %}
+    <li>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

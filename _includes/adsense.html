@@ -1,0 +1,18 @@
+{%- comment -%}
+  애드센스 광고 슬롯.
+  _config.yml 의 adsense_client 가 비어 있으면 아무것도 출력하지 않는다.
+  승인 전에는 광고 코드가 들어가지 않으므로 정책 위반(빈 광고 영역)도 생기지 않는다.
+{%- endcomment -%}
+{%- if site.adsense_client and site.adsense_client != "" and include.slot and include.slot != "" %}
+<div class="ad-slot">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="{{ site.adsense_client }}"
+       data-ad-slot="{{ include.slot }}"
+       data-ad-format="{{ include.format | default: 'auto' }}"
+       data-full-width-responsive="true"></ins>
+  <script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</div>
+{%- endif %}
