@@ -1,0 +1,63 @@
+# ── 사이트 기본 정보 ─────────────────────────────────────────────
+title: 지호의 검색 노트
+tagline: 검색·RAG·백엔드 실무 기록
+description: >-
+  Elasticsearch, RAG, 백엔드를 실무에서 부딪힌 문제 중심으로 정리하는 개발 블로그.
+url: "https://jihogrammer.github.io"
+baseurl: ""
+lang: ko-KR
+timezone: Asia/Seoul
+
+author:
+  name: 김지호
+  url: https://github.com/jihogrammer
+
+# X(트위터) 카드. 계정을 연결하면 @없이 핸들만 적으면 된다.
+twitter:
+  card: summary_large_image
+
+# ── 빌드 ────────────────────────────────────────────────────────
+# GitHub Pages 네이티브 빌드에서 그대로 동작하는 플러그인만 쓴다.
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+markdown: kramdown
+kramdown:
+  input: kramdown
+  auto_ids: true
+  syntax_highlighter: rouge
+  toc_levels: 2..3
+
+permalink: /posts/:title/
+
+feed:
+  path: feed.xml
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .bundle
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+# ── 애드센스 ────────────────────────────────────────────────────
+# 승인 뒤 발급받은 ca-pub-XXXXXXXX 형식의 ID를 아래에 넣으면
+# 글 상단·하단 광고 슬롯과 adsbygoogle 스크립트가 자동으로 들어간다.
+# 비워 두면 아무 스크립트도, 광고 슬롯도 출력하지 않는다.
+adsense_client: ""
+adsense_slot_top: ""
+adsense_slot_bottom: ""
