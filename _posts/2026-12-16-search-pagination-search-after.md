@@ -1,7 +1,7 @@
 ---
 title: "검색 API 페이지네이션 설계: from/size의 한계와 search_after+PIT"
 description: "from/size가 1만 건에서 멈추는 이유, search_after에 tie-breaker가 필요한 이유, PIT로 페이지 간 일관성을 지키는 방법을 실제 요청 코드와 함께 정리했습니다."
-date: 2026-12-16 22:00:00 +0900
+date: 2026-12-16 20:00:00 +0900
 categories: [검색]
 tags: [Elasticsearch, 페이지네이션, 검색API설계]
 ---

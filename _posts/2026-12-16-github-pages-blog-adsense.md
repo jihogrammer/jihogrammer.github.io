@@ -1,7 +1,7 @@
 ---
 title: "GitHub Pages로 개발 블로그 시작하고 애드센스까지 붙이는 순서"
 description: "공개 저장소 하나로 블로그를 띄우고, sitemap·canonical·JSON-LD로 색인을 준비하고, 도메인을 연결한 뒤 애드센스를 신청하는 실무 순서를 정리했습니다."
-date: 2026-12-16 23:00:00 +0900
+date: 2026-12-16 19:00:00 +0900
 categories: [운영]
 tags: [GitHubPages, Jekyll, 애드센스, SEO]
 ---
