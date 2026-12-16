@@ -40,9 +40,11 @@ permalink: /posts/:title/
 
 `jekyll-seo-tag`는 `<title>`, meta description, canonical, Open Graph, Twitter 카드, JSON-LD를 한 번에 만듭니다. 레이아웃 `<head>`에 한 줄 넣으면 됩니다.
 
+{% raw %}
 ~~~liquid
 {% seo %}
 ~~~
+{% endraw %}
 
 확인은 눈으로 합니다. 배포 뒤 브라우저에서 `/sitemap.xml`을 열어 글 URL이 다 들어 있는지, 글 페이지 소스에서 `canonical`과 `'"@type":"BlogPosting"'`이 보이는지 보면 됩니다.
 
@@ -77,6 +79,7 @@ DNS 전파는 최대 24시간이 걸릴 수 있습니다. 인증서 발급 뒤 *
 
 광고 코드는 승인 뒤에 넣는 게 안전합니다. 승인 전에 빈 광고 영역을 만들어 두면 정책 위반이 될 수 있으므로, `_config.yml`에 광고 클라이언트 ID를 비워 두고 값이 있을 때만 스크립트와 슬롯이 출력되게 만들어 두는 방식이 좋습니다.
 
+{% raw %}
 ~~~liquid
 {%- if site.adsense_client != "" %}
   <ins class="adsbygoogle"
@@ -84,6 +87,7 @@ DNS 전파는 최대 24시간이 걸릴 수 있습니다. 인증서 발급 뒤 *
        data-ad-slot="{{ site.adsense_slot_top }}"></ins>
 {%- endif %}
 ~~~
+{% endraw %}
 
 승인되면 게시자 ID로 `ads.txt`를 채웁니다. 애드센스가 알려 주는 형식은 아래 한 줄이고, 파일은 사이트 **루트**에 있어야 합니다(`example.com/ads.txt`). ads.txt는 필수는 아니지만 권장되며, 파일을 고친 뒤 애드센스에 반영되기까지는 며칠이 걸릴 수 있습니다.
 
