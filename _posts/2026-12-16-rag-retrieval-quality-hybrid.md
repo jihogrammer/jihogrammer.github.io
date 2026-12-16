@@ -1,7 +1,7 @@
 ---
 title: "RAG에서 답변 품질을 결정하는 건 검색이다"
 description: "BM25와 벡터 검색을 RRF로 합치는 방법, 청킹 크기를 정하는 기준, 리랭킹 위치, 그리고 검색만 따로 재는 평가 방법을 Elasticsearch 문서 기준으로 정리했습니다."
-date: 2026-12-16 20:00:00 +0900
+date: 2026-12-16 22:00:00 +0900
 categories: [검색]
 tags: [RAG, 하이브리드검색, Elasticsearch, 벡터검색]
 ---

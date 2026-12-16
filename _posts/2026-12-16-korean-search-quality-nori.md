@@ -1,7 +1,7 @@
 ---
 title: "한국어 검색 품질, nori 기본값에서 무너지는 지점"
 description: "Elasticsearch nori 분석기의 기본값(decompound_mode=discard)이 왜 복합어 검색을 놓치는지, 색인 분석기와 검색 분석기를 나누고 동의어·사용자 사전을 얹는 순서를 정리했습니다."
-date: 2026-12-16 19:00:00 +0900
+date: 2026-12-16 23:00:00 +0900
 categories: [검색]
 tags: [Elasticsearch, nori, 한국어검색, BM25]
 ---
